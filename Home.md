@@ -7,8 +7,9 @@
 ### Kotlin: Challenges in language design
    这篇报告因为会议室有点混乱，错过了大部分，有点可惜。这篇报告的作者是Andrey Breslav，来自JetBeans公司，他们的目标是设计一个在jvm上运行的静态语言。我们听到的部分，java中null type的处理总是会产生异常，比较麻烦，有些时候我们清楚知道Java中某些字符串不会是NULL，那么我们可以定义一种新的类型String!，程序员告诉编译器String!的变量是不会null的，这时编译器就可以针对性的对String!做一些优化，同时为了考虑和Java String类的兼容，必须在接口处把String!降级成String，这样就可以实现和Java的互操作，提问的人很多，Andrey一一做出解答，核心还是一个平衡，在Kotlin内部可以优化实现，但是和Java兼容时牺牲效率保证接口完整性是非常重要的。整个报告显得因为提问的人多显得比较零碎。
 ### Akka Typed: Between Session Types and The Actor Model
-   这篇报告主要是讲Scala的Session types和Actor模型，报告人Roland Kuhn是来自编程咨询公司Typesafe的高级工程师。
+   这篇报告主要是讲Scala的Session types和Actor模型，报告人Roland Kuhn是来自编程咨询公司Typesafe的高级工程师。这篇报告的主要观点是现在主流的是分布式计算领域，原子进程使用Actor模型构建对外交互的通道，总的计算过程中总会出现各个agent的行为不一致的情况，Roland创建了Akka模型，统一并验证交互中的行为。Roland提出了一个基于Actor模型的Akka模型类型系统，并展示了几个实例，可以用类型系统来约束几个程序的写法，并能证明几个场景中特定性质的成立。
 ### Encapsulating replication, high concurrency and consistency with CRDTs
+   这篇报告还是在分布式计算领域，
 ### Speed at a Price: The Evolution of V8 and the Challenges of Research in a Billion User VM
 ### Coccinelle for the Working Programmer
 ### Servant: a type-level DSL for web APIs
