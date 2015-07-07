@@ -19,7 +19,7 @@
 * 纯净的优化看上去很好，但是仅仅靠优化还是不够的
 * 框架可以自顶向下设计，也可以自底向上逐步重构
 * 内存管理的优化始终是jsvm设计的一个关键问题。
-* 未知应用未tuning的特性开发和优化是工业界的难题
+* 未知应用未tuning的特性开发和优化是工业界的难题  
 ### Coccinelle for the Working Programmer
 ### Servant: a type-level DSL for web APIs
 ### Post-FRP Frontend Programming
