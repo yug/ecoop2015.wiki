@@ -26,7 +26,7 @@
 
 ### Coccinelle for the Working Programmer
 ### Servant: a type-level DSL for web APIs
-### Post-FRP Frontend Programming
+### Making Embedded Domain Specific Languages a Practical Reality
 ### Julia: Numerical Applications Pushing the Limits of Language Design
 
 ### Javascript @ 20
