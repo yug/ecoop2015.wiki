@@ -68,4 +68,8 @@ C++ 作者Bjarne Stroustrup的报告.
 * 为什么我们要用指针：表达ownership，引用资源，表达位置，传递大量数据，返回大量数组。这些情况都要避免，是不太好的编程实践，而且有相关的解决方案。
 * 语法归一性，c++和python看起来有了很大的一致性。
 * c++是一个轻量级抽象语言。强大在于构造软件基础设施、资源受限应用，广泛实践的语言。
+
+* llvm for Javascript
+* Context, approach and Implementation
+* webkit.org项目背景，并行分代gc,优化的jit, 动态类型推导。。。，2年前开始引擎设计。llint+baseline+dfg性能不错。优化的pipeline：parse and inline -> predict types -> optimize -> [lower, low-level optimise, select instructions , allocate registers]-> generate code quickly
 # ECOOP
