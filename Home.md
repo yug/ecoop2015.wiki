@@ -76,6 +76,6 @@ C++ 作者Bjarne Stroustrup的报告.
 llvm.patchpoint(%callee, %id, %size, %arg1, %arg2, %arg3, ...)
 ```
 使用特殊寄存器解决。
-ocr
+ocr: fast call, slow call, OCR exit is tail-called version.
 
 # ECOOP
