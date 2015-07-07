@@ -36,4 +36,9 @@
 ### Pyro – Typing Python in Python
 ### What if anything have we learned from C++?
 C++ 作者Bjarne Stroustrup的报告.
+* C++语言，没有道歉、没有攻击，没有语言比较
+* c++背景，语言的原则，特性设计
+* 1980那个年代，内存<1MB，频率<1MHZ, "每个人"都"知道""面向对象"太慢、有点特殊、对一般人太难
+
+
 # ECOOP
