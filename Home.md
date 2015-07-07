@@ -34,5 +34,6 @@
 
 ### Bits of Advice for VM Writers
 ### Pyro – Typing Python in Python
-###
+### What if anything have we learned from C++?
+C++ 作者Bjarne Stroustrup的报告.
 # ECOOP
