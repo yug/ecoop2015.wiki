@@ -15,11 +15,15 @@
 * JS引擎的优化技术学术上的文章很好，效果非常棒；
 * 竞争激烈的js引擎领域，工业界和学术界的关联很少；
 * 工业界领先学术界的情况下，还是有一些遗留问题可以做学术研究的课题；
-* 增量式的开发、产品开发的milestone、混乱的框架、严谨地不允许回归的测试理念限制了一些好想法的出现。
+* 增量式的开发、产品开发的milestone限制、混乱的框架、严谨地不允许回归的测试理念限制了一些好想法的出现。
 * 纯净的优化看上去很好，但是仅仅靠优化还是不够的
 * 框架可以自顶向下设计，也可以自底向上逐步重构
 * 内存管理的优化始终是jsvm设计的一个关键问题。
 * 未知应用未tuning的特性开发和优化是工业界的难题  
+* 选中反优化有时候是为了特定benchmark或者重要应用(比如gmail)不得不做出的妥协
+* 动态语言开发中的稳态(stability)选择是个很困难的问题
+* v8中的新工作：新框架TurboFan、对js的部分子集定义新模式(strong mode），SoundScript以及v8中gc的增强（闲时gc，并发gc, locality研究)
+
 ### Coccinelle for the Working Programmer
 ### Servant: a type-level DSL for web APIs
 ### Post-FRP Frontend Programming
