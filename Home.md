@@ -9,7 +9,7 @@
 ### Akka Typed: Between Session Types and The Actor Model
    这篇报告主要是讲Scala的Session types和Actor模型，报告人Roland Kuhn是来自编程咨询公司Typesafe的高级工程师。这篇报告的主要观点是现在主流的是分布式计算领域，原子进程使用Actor模型构建对外交互的通道，总的计算过程中总会出现各个agent的行为不一致的情况，Roland创建了Akka模型，统一并验证交互中的行为。Roland提出了一个基于Actor模型的Akka模型类型系统，并展示了几个实例，可以用类型系统来约束几个程序的写法，并能证明几个场景中特定性质的成立。
 ### Encapsulating replication, high concurrency and consistency with CRDTs
-   这篇报告还是在分布式计算领域，
+   这篇报告还是在分布式计算领域，报告人Marc Shaprio来自INRIA的高级研究员。报告面临的问题是分布式计算领域，多数据中的数据同步主要手段是数据复制，这需要一种平衡：同步的一致性、数据复制量和可用性。如果全同步，那么速度慢、拷贝量巨大、中断业务，如果选择同步，速度快、拷贝量小、扩展性好，但是又会有不一致问题。Marc的工作是从理论上带来一种新的计算模型，能够选择同步，快速的同时又能保证一致性。这个理论叫做上下文无关数据拷贝类型 ‘’‘Conflict-Free Replicated Data Types (CRDTs).’‘’，理论可以证明是充分的。理论（类型）比较全而复杂，包括计数器、寄存器、集合、映射、图和序列等，Marc给出了更新的上下限、优化结果等。Marc的工作比较深，讲解占了很大一部分时间，而且都是非常理论的公式。但是提问的人还是很多，在问到最关键的问题，什么环境下更新和复制能保证整个备份的一致性时，Marc的解释是如果能够证明更新前状态能够保证一个性质，更新后状态能保证另一个性质，那么可以证明更新时安全的，系统在某个性质上是一致的，最难的问题就是如何找这个性质。
 ### Speed at a Price: The Evolution of V8 and the Challenges of Research in a Billion User VM
 ### Coccinelle for the Working Programmer
 ### Servant: a type-level DSL for web APIs
