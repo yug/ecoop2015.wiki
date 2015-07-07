@@ -33,7 +33,6 @@
 * JS性能不行（只能搞一些玩具应用）、js安全性不好、js并发性不行、对js和webassembly充满信心
 
 ### Bits of Advice for VM Writers
-
-
+### Pyro – Typing Python in Python
 ###
 # ECOOP
