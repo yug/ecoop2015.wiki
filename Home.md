@@ -5,6 +5,7 @@
 ## 主流语言进展
 1. C++
 2. Javascript  
+主流语言进展一共有2个主流语言的作者做报告，c++的Bjarne Stroustrup和js的Brendan Eich，表达的主要观点是语言的生态是逐步形成的，社区主流语言需要长时间、大规模的投入，静态语言贴近硬件的性能和动态语言的灵活性保证了这两个语言的成功，下一步c++将会继续朝表达抽象概念和安全性方向演进，js已经成为web标准的情况下，将朝Ｗ
 
 ##  语言设计
 3. Kotlin: Challenges in language design
