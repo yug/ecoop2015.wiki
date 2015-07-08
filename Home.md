@@ -2,12 +2,48 @@
 
 # Curry On
   Curry On是一个新的、年度非盈利会议，主要讨论工业界编程语言所面临的挑战，他的组织者是来自美国东北大学(Northeasten University)的Jan Vitek，一个编程语言届活跃的组织者。会议主要邀请了有几年或者更长时间的持续项目owner，这些项目对工业界有价值，而且还在持续更新中。对会议的主题，我们做了细分，大概可以分成：
-- 编程范型(literate programming)
-- 虚拟机优化(Virtual Machines)
-- 静态类型推导
-- 语言安全机制
 - 主流语言进展
-第一天，我们听取了下面几个项目的报告。
+1. C++
+2. Javascript
+- 语言设计
+3. Kotlin: Challenges in language design
+4. Crystal: a programming language for humans and computers
+5. Julia: Numerical Applications Pushing the Limits of Language Design
+6. Pyro – Typing Python in Python
+7. Some of the Things That Macros Do
+8. Tern: Practical Type Inference for JavaScript Editing
+9. GS Collections: Echoes of Smalltalk’s Past
+10. Pony: making it easy to write efficient, concurrent, data-race free programs
+11. Rust: A Type System You Didn't Know You Wanted
+- 编程范型(literate programming)
+12. Strongtalk(literate programming)
+13. Pull > Push: Please stop polluting our imperative languages with pure concepts
+- 虚拟机优化(Virtual Machines)
+14. Speed at a Price: The Evolution of V8 and the Challenges of Research in a Billion User VM
+15. Bits of Advice for VM Writers
+16. LLVM for JavaScript
+- 语言并发和分布式编程模型
+17. Akka Typed: Between Session Types and the Actor Model
+18. Encapsulating replication, high concurrency and consistency with CRDTs
+19. Structured Synchronous Programming
+- 程序查错机制与测试框架
+20. Coccinelle for the Working Programmer
+21. QuickCheck: from invention to product
+- 领域编程语言抽象
+22. Servant: a type-level DSL for web APIs
+23. Making Embedded Domain Specific Languages a Practical Reality
+24. How to be a good host: miniKanren as a case study
+25. Data Manipulation using Programming By Examples and Natural Language
+26. Everything old is new again: Quoted domain specific languages
+27. Scaling SQL Databases Beyond Limits with PostgreSQL
+28. Post-FRP Frontend Programming
+29. Let's be mainstream! User-focused design in Elm
+- 概率编程模型
+30. Empowering Spreadsheet Users with Probabilistic Programs
+31. It Probably Works
+
+
+我们选取了几个重点报告题目做分析：
 ### program wanted: Dead or Alive
    这是google工程师Gilad Bracha的报告，他现在在从事Dart语言的设计，曾经参与了Java语言的制定，是smalltalk的主要作者，在面向对象领域他是一个活跃的研究人员。这个报告主要观点是程序语言分为2个流派，一个是lisp为代表的计算流派，它们面向机器，定义了编译型、解释型、静态、动态语言等各种概念，这些概念重要，但不是跟编程的人相关，而是面向机器的概念，引入这些概念越多，那么编程的人就会越糊涂，因为他需要学习更多的概念，有了更多的负担。Gilad提出了另外一个流派，literate programming, 编程人员本身是在写文本，他的主要思考是构建一个文本，表达他的观点，在表达观点的过程中，他可以使用程序来说明一些问题，这时候要求程序本身能够嵌入式的、快速的、可见的执行和验证，人们在表达这些程序的过程中就能够清晰的表达这些观点。他说这些事情其实20年前，他在Strongtalk，一个图形化的编程界面和显示语言就已经有了。Gilad在现场展示了一些Strongtalk的编程表达，可以清晰的看到api层次树可以表达为图形，并展开，人们在写文档的同时，就是在编程，印象深刻的一次展示。
 ### Kotlin: Challenges in language design
