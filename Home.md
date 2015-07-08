@@ -4,7 +4,7 @@
   Curry On是一个新的、年度非盈利会议，主要讨论工业界编程语言所面临的挑战，他的组织者是来自美国东北大学(Northeasten University)的Jan Vitek，一个编程语言届活跃的组织者。会议主要邀请了有几年或者更长时间的持续项目owner，这些项目对工业界有价值，而且还在持续更新中。对会议的主题，我们做了细分，大概可以分成：
 ## 主流语言进展
 1. C++
-2. Javascript
+2. Javascript  
 ## 语言设计
 3. Kotlin: Challenges in language design
 4. Crystal: a programming language for humans and computers
@@ -14,7 +14,7 @@
 8. Tern: Practical Type Inference for JavaScript Editing
 9. GS Collections: Echoes of Smalltalk’s Past
 10. Pony: making it easy to write efficient, concurrent, data-race free programs
-11. Rust: A Type System You Didn't Know You Wanted
+11. Rust: A Type System You Didn't Know You Wanted  
 ## 编程范型(literate programming)
 12. Strongtalk(literate programming)
 13. Pull > Push: Please stop polluting our imperative languages with pure concepts
