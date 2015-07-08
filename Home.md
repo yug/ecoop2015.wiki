@@ -118,7 +118,7 @@ C++ 作者Bjarne Stroustrup的报告.
 * 语法归一性，c++和python看起来有了很大的一致性。
 * c++是一个轻量级抽象语言。强大在于构造软件基础设施、资源受限应用，广泛实践的语言。
 
-* llvm for Javascript
+## llvm for Javascript
 * Context, approach and Implementation
 * webkit.org项目背景，并行分代gc,优化的jit, 动态类型推导。。。，2年前开始引擎设计。llint+baseline+dfg性能不错。优化的pipeline：parse and inline -> predict types -> optimize -> [lower, low-level optimise, select instructions , allocate registers]-> generate code quickly，llvm没有webkit abi, code patching, dynamic types, js optimisations, 不支持osr, gc的支持也很烂，编译很慢。那么webkit abi, code patching在llvm解决，dfg解决动态类型和js优化，最后3个不是问题。"garbage collection in LLVM incurs unacceptable overhead." Bartlett-style GC，堆上精确gc,栈上处理保守。Bartletee GCC,本地处理没有开销，编译器无须关注root， 外部指针容易解决， 调用可以内连gc指针。 patch point
 ```
