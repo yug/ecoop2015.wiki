@@ -2,10 +2,10 @@
 
 # Curry On
   Curry On是一个新的、年度非盈利会议，主要讨论工业界编程语言所面临的挑战，他的组织者是来自美国东北大学(Northeasten University)的Jan Vitek，一个编程语言届活跃的组织者。会议主要邀请了有几年或者更长时间的持续项目owner，这些项目对工业界有价值，而且还在持续更新中。对会议的主题，我们做了细分，大概可以分成：
-- 主流语言进展
+## 主流语言进展
 1. C++
 2. Javascript
-- 语言设计
+## 语言设计
 3. Kotlin: Challenges in language design
 4. Crystal: a programming language for humans and computers
 5. Julia: Numerical Applications Pushing the Limits of Language Design
@@ -15,21 +15,21 @@
 9. GS Collections: Echoes of Smalltalk’s Past
 10. Pony: making it easy to write efficient, concurrent, data-race free programs
 11. Rust: A Type System You Didn't Know You Wanted
-- 编程范型(literate programming)
+## 编程范型(literate programming)
 12. Strongtalk(literate programming)
 13. Pull > Push: Please stop polluting our imperative languages with pure concepts
-- 虚拟机优化(Virtual Machines)
+## 虚拟机优化(Virtual Machines)
 14. Speed at a Price: The Evolution of V8 and the Challenges of Research in a Billion User VM
 15. Bits of Advice for VM Writers
 16. LLVM for JavaScript
-- 语言并发和分布式编程模型
+## 语言并发和分布式编程模型
 17. Akka Typed: Between Session Types and the Actor Model
 18. Encapsulating replication, high concurrency and consistency with CRDTs
 19. Structured Synchronous Programming
-- 程序查错机制与测试框架
+## 程序查错机制与测试框架
 20. Coccinelle for the Working Programmer
 21. QuickCheck: from invention to product
-- 领域编程语言抽象
+## 领域编程语言抽象
 22. Servant: a type-level DSL for web APIs
 23. Making Embedded Domain Specific Languages a Practical Reality
 24. How to be a good host: miniKanren as a case study
@@ -38,7 +38,7 @@
 27. Scaling SQL Databases Beyond Limits with PostgreSQL
 28. Post-FRP Frontend Programming
 29. Let's be mainstream! User-focused design in Elm
-- 概率编程模型
+## 概率编程模型
 30. Empowering Spreadsheet Users with Probabilistic Programs
 31. It Probably Works
 
