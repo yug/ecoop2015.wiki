@@ -5,7 +5,8 @@
 ## 主流语言进展
 1. C++
 2. Javascript  
-主流语言进展一共有2个主流语言的作者做报告，c++的Bjarne Stroustrup和js的Brendan Eich，表达的主要观点是语言的生态是逐步形成的，社区主流语言需要长时间、大规模的投入，静态语言贴近硬件的性能和动态语言的灵活性保证了这两个语言的成功，下一步c++将会继续朝表达抽象概念和安全性方向演进，js已经成为web标准的情况下，将朝Ｗ
+
+主流语言进展一共有2个主流语言的作者做报告，c++的Bjarne Stroustrup和js的Brendan Eich，表达的主要观点是语言的生态是逐步形成的，社区主流语言需要长时间、大规模的投入，静态语言贴近硬件的性能和动态语言的灵活性保证了这两个语言的成功，下一步c++将会继续朝表达抽象概念和安全性方向演进，js已经成为web标准的情况下，将朝着web assembly和框架延伸的方向继续发展。
 
 ##  语言设计
 3. Kotlin: Challenges in language design
@@ -17,6 +18,8 @@
 9. GS Collections: Echoes of Smalltalk’s Past
 10. Pony: making it easy to write efficient, concurrent, data-race free programs
 11. Rust: A Type System You Didn't Know You Wanted  
+
+语言设计蕴含了9个演讲者，内容包括语言类型系统设计、数值计算语言的设计、无类型语言的类型推导、宏设计、语言的安全模型等5大主题，主要观点是类型系统设计必须包含前向兼容、在新的类型上才能发挥新的优化作用、老系统上必须做出妥协，无类型语言的类型推导实际有不少作用，可以提前发现动态语言的一些问题，但是还在不断开发中。为了发挥全性能，llvm是个非常好的后端，优化能力极强，且包含jit，应尽可能的接入llvm后端，并提供实时git代码的llvm输出。语言的安全需要提供特点的关键字和内存模型，比较好的内存无竞态模型是，写访问独占，读访问共享。
 
 ## 编程范型(literate programming)
 12. Strongtalk(literate programming)
