@@ -214,37 +214,29 @@ Open Interconnect Consortium(OIC):将服务和应用尽可能和连接分离。*
 * 动态语言开发中的稳态(stability)选择是个很困难的问题
 * v8中的新工作：新框架TurboFan、对js的部分子集定义新模式(strong mode），SoundScript以及v8中gc的增强（闲时gc，并发gc, locality研究)
 
-
-### Program Wanted: Dead or Alive
-
-   这是google工程师Gilad Bracha的报告，他现在在从事Dart语言的设计，曾经参与了Java语言的制定，是smalltalk的主要作者，在面向对象领域他是一个活跃的研究人员。这个报告主要观点是程序语言分为2个流派，一个是lisp为代表的计算流派，它们面向机器，定义了编译型、解释型、静态、动态语言等各种概念，这些概念重要，但不是跟编程的人相关，而是面向机器的概念，引入这些概念越多，那么编程的人就会越糊涂，因为他需要学习更多的概念，有了更多的负担。Gilad提出了另外一个流派，literate programming, 编程人员本身是在写文本，他的主要思考是构建一个文本，表达他的观点，在表达观点的过程中，他可以使用程序来说明一些问题，这时候要求程序本身能够嵌入式的、快速的、可见的执行和验证，人们在表达这些程序的过程中就能够清晰的表达这些观点。他说这些事情其实20年前，他在Strongtalk，一个图形化的编程界面和显示语言就已经有了。Gilad在现场展示了一些Strongtalk的编程表达，可以清晰的看到api层次树可以表达为图形，并展开，人们在写文档的同时，就是在编程，印象深刻的一次展示。
-### Kotlin: Challenges in language design
-
-   这篇报告因为会议室有点混乱，错过了大部分，有点可惜。这篇报告的作者是Andrey Breslav，来自JetBeans公司，他们的目标是设计一个在jvm上运行的静态语言。我们听到的部分，java中null type的处理总是会产生异常，比较麻烦，有些时候我们清楚知道Java中某些字符串不会是NULL，那么我们可以定义一种新的类型String!，程序员告诉编译器String!的变量是不会null的，这时编译器就可以针对性的对String!做一些优化，同时为了考虑和Java String类的兼容，必须在接口处把String!降级成String，这样就可以实现和Java的互操作，提问的人很多，Andrey一一做出解答，核心还是一个平衡，在Kotlin内部可以优化实现，但是和Java兼容时牺牲效率保证接口完整性是非常重要的。整个报告显得因为提问的人多显得比较零碎。
-### Akka Typed: Between Session Types and The Actor Model
-   这篇报告主要是讲Scala的Session types和Actor模型，报告人Roland Kuhn是来自编程咨询公司Typesafe的高级工程师。这篇报告的主要观点是现在主流的是分布式计算领域，原子进程使用Actor模型构建对外交互的通道，总的计算过程中总会出现各个agent的行为不一致的情况，Roland创建了Akka模型，统一并验证交互中的行为。Roland提出了一个基于Actor模型的Akka模型类型系统，并展示了几个实例，可以用类型系统来约束几个程序的写法，并能证明几个场景中特定性质的成立。
-### Encapsulating replication, high concurrency and consistency with CRDTs
-   这篇报告还是在分布式计算领域，报告人Marc Shaprio来自INRIA的高级研究员。报告面临的问题是分布式计算领域，多数据中的数据同步主要手段是数据复制，这需要一种平衡：同步的一致性、数据复制量和可用性。如果全同步，那么速度慢、拷贝量巨大、中断业务，如果选择同步，速度快、拷贝量小、扩展性好，但是又会有不一致问题。Marc的工作是从理论上带来一种新的计算模型，能够选择同步，快速的同时又能保证一致性。这个理论叫做上下文无关数据拷贝类型 ‘’‘Conflict-Free Replicated Data Types (CRDTs).’‘’，理论可以证明是充分的。理论（类型）比较全而复杂，包括计数器、寄存器、集合、映射、图和序列等，Marc给出了更新的上下限、优化结果等。Marc的工作比较深，讲解占了很大一部分时间，而且都是非常理论的公式。但是提问的人还是很多，在问到最关键的问题，什么环境下更新和复制能保证整个备份的一致性时，Marc的解释是如果能够证明更新前状态能够保证一个性质，更新后状态能保证另一个性质，那么可以证明更新时安全的，系统在某个性质上是一致的，最难的问题就是如何找这个性质。
-### 
-
-### Coccinelle for the Working Programmer
-### Servant: a type-level DSL for web APIs
-### Making Embedded Domain Specific Languages a Practical Reality
-### Julia: Numerical Applications Pushing the Limits of Language Design
-
-### Javascript @ 20
-* JS性能不行（只能搞一些玩具应用）、js安全性不好、js并发性不行、对js和webassembly充满信心
-
-### Bits of Advice for VM Writers
-### Pyro – Typing Python in Python
-
-## llvm for Javascript
-* Context, approach and Implementation
-* webkit.org项目背景，并行分代gc,优化的jit, 动态类型推导。。。，2年前开始引擎设计。llint+baseline+dfg性能不错。优化的pipeline：parse and inline -> predict types -> optimize -> [lower, low-level optimise, select instructions , allocate registers]-> generate code quickly，llvm没有webkit abi, code patching, dynamic types, js optimisations, 不支持osr, gc的支持也很烂，编译很慢。那么webkit abi, code patching在llvm解决，dfg解决动态类型和js优化，最后3个不是问题。"garbage collection in LLVM incurs unacceptable overhead." Bartlett-style GC，堆上精确gc,栈上处理保守。Bartletee GCC,本地处理没有开销，编译器无须关注root， 外部指针容易解决， 调用可以内连gc指针。 patch point
+## llvm虚拟机技术(llvm for Javascript)
+* 这个工作的背景、方法和具体实现
+* 这个项目背后依托的是webkit.org，目标是实现并行分代gc,优化的jit, 动态类型推导。。。，2年前开始引擎设计。llint+baseline+dfg性能不错。优化的pipeline：parse and inline -> predict types -> optimize -> ***[lower, low-level optimise, select instructions , allocate registers]*** -> generate code quickly，llvm没有webkit abi, code patching, dynamic types, js optimisations, 不支持osr, gc的支持也很烂，编译很慢。那么webkit abi, code patching在llvm解决，dfg解决动态类型和js优化，最后3个不是问题。"garbage collection in LLVM incurs unacceptable overhead." Bartlett-style GC，堆上精确gc,栈上处理保守。Bartletee GCC,本地处理没有开销，编译器无须关注root， 外部指针容易解决， 调用可以内连gc指针。 patch point
 ```
 llvm.patchpoint(%callee, %id, %size, %arg1, %arg2, %arg3, ...)
 ```
 使用特殊寄存器解决。
 ocr: fast call, slow call, OCR exit is tail-called version.
 
-# ECOOP
+dfg和patch point是这个报告的核心技术，我们需要下来再做深入分析。
+
+## Literate Programming(Program Wanted: Dead or Alive)
+
+   这是google工程师Gilad Bracha的报告，他现在在从事Dart语言的设计，曾经参与了Java语言的制定，是smalltalk的主要作者，在面向对象领域他是一个活跃的研究人员。这个报告主要观点是程序语言分为2个流派，一个是lisp为代表的计算流派，它们面向机器，定义了编译型、解释型、静态、动态语言等各种概念，这些概念重要，但不是跟编程的人相关，而是面向机器的概念，引入这些概念越多，那么编程的人就会越糊涂，因为他需要学习更多的概念，有了更多的负担。Gilad提出了另外一个流派，literate programming, 编程人员本身是在写文本，他的主要思考是构建一个文本，表达他的观点，在表达观点的过程中，他可以使用程序来说明一些问题，这时候要求程序本身能够嵌入式的、快速的、可见的执行和验证，人们在表达这些程序的过程中就能够清晰的表达这些观点。他说这些事情其实20年前，他在Strongtalk，一个图形化的编程界面和显示语言就已经有了。Gilad在现场展示了一些Strongtalk的编程表达，可以清晰的看到api层次树可以表达为图形，并展开，人们在写文档的同时，就是在编程，印象深刻的一次展示。
+
+## JVM上类java语言设计(Kotlin: Challenges in language design)
+
+   这篇报告因为会议室有点混乱，错过了大部分，有点可惜。这篇报告的作者是Andrey Breslav，来自JetBeans公司，他们的目标是设计一个在jvm上运行的静态语言。我们听到的部分，java中null type的处理总是会产生异常，比较麻烦，有些时候我们清楚知道Java中某些字符串不会是NULL，那么我们可以定义一种新的类型String!，程序员告诉编译器String!的变量是不会null的，这时编译器就可以针对性的对String!做一些优化，同时为了考虑和Java String类的兼容，必须在接口处把String!降级成String，这样就可以实现和Java的互操作，提问的人很多，Andrey一一做出解答，核心还是一个平衡，在Kotlin内部可以优化实现，但是和Java兼容时牺牲效率保证接口完整性是非常重要的。整个报告显得因为提问的人多显得比较零碎。
+
+## Akka模型扩展(Akka Typed: Between Session Types and The Actor Model)
+
+   这篇报告主要是讲Scala的Session types和Actor模型，报告人Roland Kuhn是来自编程咨询公司Typesafe的高级工程师。这篇报告的主要观点是现在主流的是分布式计算领域，原子进程使用Actor模型构建对外交互的通道，总的计算过程中总会出现各个agent的行为不一致的情况，Roland创建了Akka模型，统一并验证交互中的行为。Roland提出了一个基于Actor模型的Akka模型类型系统，并展示了几个实例，可以用类型系统来约束几个程序的写法，并能证明几个场景中特定性质的成立。
+
+##并发更新( Encapsulating replication, high concurrency and consistency with CRDTs)
+
+   这篇报告还是在分布式计算领域，报告人Marc Shaprio来自INRIA的高级研究员。报告面临的问题是分布式计算领域，多数据中的数据同步主要手段是数据复制，这需要一种平衡：同步的一致性、数据复制量和可用性。如果全同步，那么速度慢、拷贝量巨大、中断业务，如果选择同步，速度快、拷贝量小、扩展性好，但是又会有不一致问题。Marc的工作是从理论上带来一种新的计算模型，能够选择同步，快速的同时又能保证一致性。这个理论叫做上下文无关数据拷贝类型 ‘’‘Conflict-Free Replicated Data Types (CRDTs).’‘’，理论可以证明是充分的。理论（类型）比较全而复杂，包括计数器、寄存器、集合、映射、图和序列等，Marc给出了更新的上下限、优化结果等。Marc的工作比较深，讲解占了很大一部分时间，而且都是非常理论的公式。但是提问的人还是很多，在问到最关键的问题，什么环境下更新和复制能保证整个备份的一致性时，Marc的解释是如果能够证明更新前状态能够保证一个性质，更新后状态能保证另一个性质，那么可以证明更新时安全的，系统在某个性质上是一致的，最难的问题就是如何找这个性质。
