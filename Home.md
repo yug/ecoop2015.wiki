@@ -179,3 +179,11 @@ template <Sequence S, typename V>
   require Equality_comparable<Value_type<S>, V>
 Iterator<S> Find(&S, V)
 ```
+* 总结：继承不是必须的，简单和完备的资源管理是必须的，良好设计的接口是必须的，范型编程是传统oop强大补充
+```
+void draw_all(Container& c) 
+   require Same_type<Value_type<Container> ,Shape *>
+{
+   for_each(c, [](Shape *p){ p->draw();});
+}
+```
