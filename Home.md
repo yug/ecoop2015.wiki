@@ -32,14 +32,21 @@
 15. Bits of Advice for VM Writers
 16. LLVM for JavaScript
 
+虚拟机优化是当前热门领域，3篇报告都来自工业界(google, Sun, apple)，说明工业界在现实产品压力下，在动态语言的优化上远远走在学术圈的前面。虚拟机优化方面，有以下特点：建立有目标的回顾测试应用和benchmark，快速迭代情况下框架设计更新比较难，现实情况下有时候也需要反优化，动态运行时搜集的profile对优化指导作用非常大，未知应用在部署前预测对应的性能是工业界的普遍难题。在动态优化技术上，类型语言jvm和动态语言js的优化方式和手段还有些不同，hotspot JVM的优化由于做的时间最久，技术上走在其他语言前面，很多hotspot技术有可能后面移植到动态语言虚拟机上。
+
 ## 语言并发和分布式编程模型
 17. Akka Typed: Between Session Types and the Actor Model
 18. Encapsulating replication, high concurrency and consistency with CRDTs
 19. Structured Synchronous Programming
 
+语言的并发和分布模型现在比较热，Akka和actor模型被业界广泛应用，在actor强类型模型上扩展类型系统，实现特定的安全性质也是当前研究和应用热点。在分布式应用更新上，有了一些新的理论和模型支持，有可能实现动态、同步更新，这些创新来自inria，是学术界的代表。
+
+
 ## 程序查错机制与测试框架
 20. Coccinelle for the Working Programmer
 21. QuickCheck: from invention to product
+
+这个领域介绍了2个业界热点，Coccinelle是做了大概有10年的模式查错工具，它的特点是可以扩展的模式语言，并支持数据
 
 ## 领域编程语言抽象
 22. Servant: a type-level DSL for web APIs
