@@ -170,7 +170,7 @@ OOP，如果我们去掉继承将会怎样？
 * Concepts是面向对象？ 没有关系，面向对象是重用、模块性、快速软件开发、...
 * concept是基础的、有语义（不仅仅是文法)，我们已经concetps(Integral, forward iterator, Container, sequence...)，好的concept有语义，能够找的类似的concepts，语义帮助好的设计。
 ```
-template<typename t> concept Sortable = 
+template<typename T> concept Sortable = 
 Sequence<T> 
 && Random_access<T>
 && Comparable<Value_Type<T>>
