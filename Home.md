@@ -24,6 +24,7 @@
 ## 编程范型(literate programming)
 12. Strongtalk(literate programming)
 13. Pull > Push: Please stop polluting our imperative languages with pure concepts
+
 编程范型包含2个作者，主要观点是编程语言应该为编程者服务，不应该引入过多地复杂概念为定义语言本身服务，语言的一个流派可以是传承文档为中心目标，尽可能通过嵌入程序来说明文档的内容，整个编程是说明式、演示型的，可嵌入、结果快速显示、无环境负担可以是编程语言提供的核心特色，这就是literate programming。另外一个，现代语言中越来越多地引入函数式特性，这些特性加入后是的原有比较简单地模型变得复杂，这些复杂的概念比如Monad又会让开发者难以掌握，我们可以尝试减少一些这些概念的引入，就使用原油的语言来表达，看起来效果差不多。
 
 ## 虚拟机优化(Virtual Machines)
