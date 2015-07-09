@@ -155,3 +155,27 @@ OOP，如果我们去掉继承将会怎样？
 * 对象现在是： 纯净地老数据(Plain Old Data)，简单类、容器、接口、句柄(handles)
 * 关键问题：抽象（一般性、性能、静态类型安全）、资源管理（没有多余代价、没有泄漏）
 * 早期c++的一些设计:类、封装、接口、范型编程（宏系统，直到模版在1988年引入）、值和不变性(const关键字1981)
+* 资源：资源是一个核心，它代表需要获取和释放的一种对象，资源可以是显式或者implicit，资源应该系统自身管理，无须手动，资源不应该被泄漏
+* c++资源包括容器、线程、锁、流、智能指针，不仅仅是内存
+* 所有权的转移，定义转移构造器
+* 智能指针，定义share_ptr, unique_ptr, 如果你定义继承，你需要智能指针，智能指针就是资源安全的owner，使用智能指针来管理对象，你在使用新的c++工作。
+* c++范型编程，早期使用宏。1987年至今的一些目标：一般和灵活，0开销、良好定义接口。“3选2并不坏”，还不足够好，我为此关注和工作20年，新东西是concepts，现在已经在gcc分支上实现。
+* 模版，c++98开始很成功，现在还是。stl容器，算法，... 编译时刻duck typing，比较坏：模版元编程、错误消息提示不准、延迟bug的发现和纠正。
+* Stepanov的c++ stl工作非常棒，提出了许多新的概念：vector, list, 元素类型，predicates, criteria, actions，算法，对灵活性和性能来说是非常重要的(essentials)。
+* C++14的Concepts, duck typing不太好(调试困难、延迟bug)，我们需要为模版提供更好的接口，concept是类型和值上的predicate， 非常简单的想法，但是对设计来说影响非常大。
+* Concept上引入后，错误处理更简单和快速。
+* 重载是范型编程的骨架(backbone)，算法对类型抽象、函数模版定义各种实现。编译时刻在类型上dispatch，编译时刻在类型属性上dispatch，
+* Concepts不能继承、类型和concepts之间没有关联
+* "Concepts"的实际需求：无运行时开销、最小的编译开销、在一般性上没有新的限制、和现有模版的顺滑集成、可以更好表达stl、可以和非范型编程更好集成。
+* Concepts是面向对象？ 没有关系，面向对象是重用、模块性、快速软件开发、...
+* concept是基础的、有语义（不仅仅是文法)，我们已经concetps(Integral, forward iterator, Container, sequence...)，好的concept有语义，能够找的类似的concepts，语义帮助好的设计。
+```
+template<typename t> concept Sortable = 
+Sequence<T> 
+&& Random_access<T>
+&& Comparable<Value_Type<T>>
+
+template <Sequence S, typename V>
+  require Equality_comparable<Value_type<S>, V>
+Iterator<S> Find(&S, V)
+```
