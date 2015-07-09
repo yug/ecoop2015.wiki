@@ -46,7 +46,35 @@
 20. Coccinelle for the Working Programmer
 21. QuickCheck: from invention to product
 
-这个领域介绍了2个业界热点，Coccinelle是做了大概有10年的模式查错工具，它的特点是可以扩展的模式语言，并支持数据
+这个领域介绍了2个业界热点，Coccinelle是做了大概有10年的模式查错工具，它的特点是可以扩展的模式语言，并支持数据流敏感的模式匹配。在linux内核领域帮助检查了很多的隐式错误，这些错误用其他工具很难察觉，非常有效。这里给一个实例：
+```
+static int wp384_final(struct shash_desc *desc, u8 *out)
+{
+   u8 D[64];
+
+   wp512_final(desc, D);
+   memcpy(out, D, WP384_DIGEST_SIZE);
+   memset(D, 0, WP512_DIGEST_SIZE);
+
+   return 0;
+}
+```
+它的描述语言是
+```
+@@
+identifier x;
+expression ct;
+type T;
+@@
+
+T x[......];
+... when any
+... when exists
+- memset(x,0,ct);
++ memzero_explicit(x, ct);
+... when != x
+    when strict
+```
 
 ## 领域编程语言抽象
 22. Servant: a type-level DSL for web APIs
